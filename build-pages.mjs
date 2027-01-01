@@ -26,7 +26,7 @@ for (const l of [0, 1]) for (const k of keys) {
   $('#fl [aria-pressed=true]').dataset = { f: '' }; X.draw();
   let main = $('#main').innerHTML; for (const i of ['tb', 'cl', 'ct', 'sl']) if ($('#' + i).innerHTML) main = fill(main, i, $('#' + i).innerHTML);
   const [title, desc] = X.about(k), url = `${SITE}/${rel(k, l)}`, n = X.NGOS.find(n => n.id === k), name = n ? (l && n.nameId || n.name) : title.split(' | ')[0];
-  const ld = k === 'home' ? { '@context': 'https://schema.org', '@type': 'WebSite', name: 'NGOMetrics', alternateName: 'NGOMetrics by Patriot Snark', url: SITE + '/', inLanguage: ['en', 'id'], publisher: { '@type': 'Organization', name: 'Patriot Snark', url: new URL('/', SITE).href } }
+  const ld = k === 'home' ? { '@context': 'https://schema.org', '@type': 'WebSite', name: 'NGOMetrics', alternateName: ['NGOWatch Indonesia', 'NGO Watch Indonesia', 'NGOMetrics by Patriot Snark'], url: SITE + '/', inLanguage: ['en', 'id'], publisher: { '@type': 'Organization', name: 'Patriot Snark', url: new URL('/', SITE).href } }
     : { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['NGOMetrics', rel('home', l)], ...(n ? [[l ? 'LSM' : 'NGOs', rel('ngos', l)]] : []), [name, rel(k, l)]].map(([a, u], i) => ({ '@type': 'ListItem', position: i + 1, name: a, item: `${SITE}/${u}` })) };
   const seo = `<!--page--><base href="${ROOT}"><title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">${alts(k).map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${u}">`).join('')}
